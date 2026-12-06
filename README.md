@@ -22,9 +22,9 @@
   <strong>What is this?</strong> A registry of <strong>open-source MCP servers</strong> that turn your wearables, nutrition, room air quality, menstrual cycle, continuous glucose and smart mattress into context any AI agent can read &mdash; with zero data ever leaving your machine.
 </p>
 
-> **OSS strategy (2026-08-12):** [authority probe → 2026-09-30](docs/authority-probe.md) · [agent-safe-series/v1](docs/agent-safe-series.md) · [policies](docs/oss-strategy-policies.md) · [OSS-300](docs/oss-300-inventory.md)
+> **OSS strategy:** [agent-safe-series/v1](docs/agent-safe-series.md) · [policies](docs/oss-strategy-policies.md) · [OSS-300](docs/oss-300-inventory.md) · [authority probe log](docs/authority-probe.md)
 
-> **What's new (2026-08-12):** Google Health proof loop closed honest **1/2** ([status](https://github.com/davidmosiah/google-health-mcp/blob/main/docs/proof-loop-status.md)). Hermes `0.3.10` · google-ads `0.1.4`. Weekly triage: [runbook](docs/maintainer-weekly-runbook.md). Honest growth: [playbook](docs/honest-growth-playbook.md). See [CHANGELOG.md](CHANGELOG.md) · [STATUS.md](STATUS.md).
+> **What's new (2026-12-06):** Registry & [`STATUS.md`](STATUS.md) synced to live npm (`google-health-mcp-unofficial@0.8.0`, `wellness-nourish@0.9.0`, `garmin-mcp-unofficial@0.8.0`, `whoop-mcp-unofficial@0.7.0`, `samsung-health-mcp-unofficial@0.8.0`, `delx-wellness-hermes@0.3.11`, `google-ads-mcp-unofficial@0.1.7`). Google Health proof loop remains honest **1/2** ([status](https://github.com/davidmosiah/google-health-mcp/blob/main/docs/proof-loop-status.md)). Weekly triage: [runbook](docs/maintainer-weekly-runbook.md) · [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -43,7 +43,7 @@
 
 Three connectors carry most of the value. Start with the one that matches your stack:
 
-- **[`google-health-mcp`](https://github.com/davidmosiah/google-health-mcp)** &mdash; Google Health API v4, Fitbit migration, rollups and reconciled streams. Strongest public discovery signal in the portfolio (**36★** · `google-health-mcp-unofficial@0.7.3`).
+- **[`google-health-mcp`](https://github.com/davidmosiah/google-health-mcp)** &mdash; Google Health API v4, Fitbit migration, rollups and reconciled streams. Strongest public discovery signal in the portfolio (**90★** · `google-health-mcp-unofficial@0.8.0`).
   `npx -y google-health-mcp-unofficial setup`
 - **[`garmin-mcp`](https://github.com/davidmosiah/garmin-mcp)** &mdash; Body Battery, sleep, stress and training readiness from Garmin Connect. Highest agent-readiness score in the registry.
   `npx -y garmin-mcp-unofficial setup --auth`
@@ -242,29 +242,29 @@ The hosted commercial layer (token vault, billing, rate limits) **may stay priva
 Every connector is independently audited by [`mcp-scorecard`](https://github.com/davidmosiah/mcp-scorecard) across 10 agent-readiness checks. **Living matrix (local versions × npm × Hermes pin × score):** [docs/scorecard-compare.md](docs/scorecard-compare.md). All public wellness connectors currently score **≥90/A**; heroes and air/cgm/cycle are **100**. Re-run any package with `npx mcp-scorecard <package>`.
 
 <details>
-<summary><strong>Full agent-readiness scorecard</strong></summary>
+<summary><strong>Full agent-readiness scorecard (SOTA wave verified — see docs/scorecard-compare.md)</strong></summary>
 
 | Connector | Agent-readiness |
 |---|---|
-| `garmin-mcp-unofficial` | 🥇 97/100 |
-| `eight-sleep-mcp-unofficial` | 🥇 94/100 |
-| `apple-health-mcp-unofficial` | 🥇 91/100 |
-| `samsung-health-mcp-unofficial` | 🥇 91/100 |
-| `whoop-mcp-unofficial` | 🥇 90/100 |
-| `oura-mcp-unofficial` | 🥇 90/100 |
-| `strava-mcp-unofficial` | 🥇 90/100 |
-| `fitbit-mcp-unofficial` | 🥇 90/100 |
-| `withings-mcp-unofficial` | 🥇 90/100 |
-| `polar-mcp-unofficial` | 🥇 90/100 |
-| `google-health-mcp-unofficial` | 🥇 90/100 |
-| `wellness-nourish` | 🥈 85/100 |
-| `google-ads-mcp-unofficial` | 🥈 80/100 |
-| `wellness-air` | 🥉 65/100 |
-| `wellness-cycle-coach` | 🥉 64/100 |
-| `wellness-cgm-mcp` | 🥉 63/100 |
+| `google-health-mcp-unofficial` | 🥇 100/100 (A) |
+| `garmin-mcp-unofficial` | 🥇 100/100 (A) |
+| `whoop-mcp-unofficial` | 🥇 100/100 (A) |
+| `wellness-nourish` | 🥇 100/100 (A) |
+| `samsung-health-mcp-unofficial` | 🥇 100/100 (A) |
+| `apple-health-mcp-unofficial` | 🥇 100/100 (A) |
+| `oura-mcp-unofficial` | 🥇 100/100 (A) |
+| `strava-mcp-unofficial` | 🥇 100/100 (A) |
+| `fitbit-mcp-unofficial` | 🥇 100/100 (A) |
+| `withings-mcp-unofficial` | 🥇 100/100 (A) |
+| `polar-mcp-unofficial` | 🥇 100/100 (A) |
+| `eight-sleep-mcp-unofficial` | 🥇 100/100 (A) |
+| `wellness-air` | 🥇 100/100 (A) |
+| `wellness-cycle-coach` | 🥇 100/100 (A) |
+| `wellness-cgm-mcp` | 🥇 100/100 (A) |
+| `google-ads-mcp-unofficial` | 🥈 80/100 (B) |
 | `exercise-catalog-mcp` | &mdash; (private, not on public npm) |
 
-<sub>🥇 90+ &nbsp;·&nbsp; 🥈 75&ndash;89 &nbsp;·&nbsp; 🥉 60&ndash;74. Scores from `npx mcp-scorecard <package>`. Re-run any row yourself to verify.</sub>
+<sub>🥇 90+ &nbsp;·&nbsp; 🥈 75&ndash;89 &nbsp;·&nbsp; 🥉 60&ndash;74. Wellness fleet rows verified 100/A in [docs/scorecard-compare.md](docs/scorecard-compare.md); re-run any row yourself with `npx mcp-scorecard <package>`.</sub>
 
 </details>
 
