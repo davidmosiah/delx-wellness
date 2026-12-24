@@ -44,6 +44,7 @@ Independent projects. Delx does not publish, pin, or support them. Not medical a
 | Peer | Maintainer | License | Shared contract |
 |---|---|---|---|
 | [Xiaomi Mi Fitness](https://github.com/shkyyy18/mi_fitness_data_bridge) | `shkyyy18` | AGPL-3.0-only | agent-safe-series/v1 |
+| [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) | `healthvietnam` | CC-BY-4.0 | — |
 
 ## Snapshot
 
@@ -51,7 +52,7 @@ Independent projects. Delx does not publish, pin, or support them. Not medical a
 - **Private lab connectors**: 1
 - **Meta-connectors**: 1
 - **Profile packs**: 2
-- **Peer catalog hops**: 1
+- **Peer catalog hops**: 2
 - **Last registry update**: 2026-12-06
 
 See [registry.json](registry.json) for the canonical machine-readable manifest.

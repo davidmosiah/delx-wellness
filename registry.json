@@ -854,6 +854,15 @@
       "listed_version": "0.3.1",
       "shared_contract": "agent-safe-series/v1",
       "notes": "Independent peer catalog hop, not a Delx-operated connector and not a first-party package. Unofficial experimental China-region cloud adapter. Credentials stay in the OS keyring. Local-first SQLite + JSON/CSV export + stdio MCP. Official MCP Registry io.github.shkyyy18/mi-fitness-data-bridge v0.3.1 is listed metadata, not an npm pin. workout_series is peer-reported as agent-safe-series/v1-aligned; design log garmin-mcp#19. Synthetic fixtures only. No live Xiaomi tokens in this registry. No integration promise. Not a medical device and not medical advice."
+    },
+    {
+      "id": "health-vietnam",
+      "name": "Health Vietnam",
+      "repository": "https://github.com/healthvietnam/healthvietnam.com",
+      "maintainer": "healthvietnam",
+      "license": "CC-BY-4.0",
+      "listed_version": "1.2.0",
+      "notes": "Independent peer catalog hop, not a Delx-operated connector and not a first-party package. Hosted read-only Streamable HTTP MCP server (https://healthvietnam.com/mcp, 12 tools) covering 60 clinical calculators (WHO Asia-Pacific anthropometry plus standard clinical scores), 52 health quizzes across 28 specialties, 134,700+ Vietnam medical & BHYT facilities, and 5 SKILL.md packs. Zero-PHI public reference API with no user accounts or credentials; do not send PHI/PII in remote queries. No integration promise. Not a medical device and not medical advice."
     }
   ],
   "last_updated": "2026-12-06"
