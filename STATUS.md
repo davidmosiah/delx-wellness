@@ -34,7 +34,7 @@ _Auto-generated from `registry.json` on 2026-12-06 by `scripts/sync-registry.mjs
 | [Nourish MCP](https://github.com/davidmosiah/wellness-nourish) | `wellness-nourish` | `0.9.0` | context_ready | food_search, br_local_food_search, taco_food_search, open_food_facts_name_search… |
 | [WHOOP](https://github.com/davidmosiah/whoop-mcp) | `whoop-mcp-unofficial` | `0.7.0` | context_ready | profile, body, recovery, cycles… |
 | [Withings](https://github.com/davidmosiah/withings-mcp) | `withings-mcp-unofficial` | `0.6.0` | agent_ready | body_measures, daily_activity, workouts, sleep… |
-| [Exercise Catalog MCP](https://github.com/davidmosiah/exercise-catalog-mcp) | `exercise-catalog-mcp-private` | `—` | context_ready | exercise_search, exercise_details, workout_templates, wellness_context_intake… |
+| Exercise Catalog MCP | `exercise-catalog-mcp-private` | `—` | context_ready | exercise_search, exercise_details, workout_templates, wellness_context_intake… |
 | [Google Ads MCP](https://github.com/davidmosiah/google-ads-mcp-unofficial) | `google-ads-mcp-unofficial` | `0.1.7` | agent_ready | non_wellness, agent_tool, advertising_operations, list_accounts… |
 
 ## Peer catalog hops (not Delx-operated)

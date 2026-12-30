@@ -103,6 +103,8 @@ function buildStatusMarkdown(reg) {
     );
   }
 
+  const isPrivatePackage = (c) => String(c.package ?? '').endsWith('-private');
+
   lines.push('', '## Connectors', '');
   lines.push('| Connector | Package | npm version | Quality | Signals |');
   lines.push('|---|---|---|---|---|');
@@ -110,8 +112,9 @@ function buildStatusMarkdown(reg) {
     const signalsCount = (c.signals ?? []).length;
     const previewSignals = (c.signals ?? []).slice(0, 4).join(', ');
     const sigs = signalsCount > 4 ? `${previewSignals}…` : previewSignals;
+    const label = isPrivatePackage(c) ? c.name : `[${c.name}](${c.repository ?? '#'})`;
     lines.push(
-      `| [${c.name}](${c.repository ?? '#'}) | \`${c.package}\` | \`${c.npm_version ?? '—'}\` | ${c.quality?.tier ?? c.quality ?? '—'} | ${sigs} |`,
+      `| ${label} | \`${c.package}\` | \`${c.npm_version ?? '—'}\` | ${c.quality?.tier ?? c.quality ?? '—'} | ${sigs} |`,
     );
   }
 
@@ -130,7 +133,6 @@ function buildStatusMarkdown(reg) {
     }
   }
 
-  const isPrivatePackage = (c) => String(c.package ?? '').endsWith('-private');
   const publicCount = (reg.connectors ?? []).filter((c) => !isPrivatePackage(c)).length;
   const privateCount = (reg.connectors ?? []).filter(isPrivatePackage).length;
   const profileCount = (reg.agent_profiles ?? []).length;

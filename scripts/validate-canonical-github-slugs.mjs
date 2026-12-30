@@ -16,7 +16,7 @@
  *
  * Catalog surfaces checked:
  *   - registry.json repository fields (source of truth)
- *   - STATUS.md generated links (must match registry)
+ *   - STATUS.md generated links (public entries must match registry; `-private` entries must omit public links)
  *   - README.md GitHub URLs
  *   - llms.txt hub URL
  *   - docs/release-index.md GitHub URLs
@@ -156,6 +156,10 @@ function normalizeRepo(url) {
     .replace(/\/+$/, "");
 }
 
+function isPrivatePackage(entry) {
+  return String(entry?.package ?? "").endsWith("-private");
+}
+
 function findStaleGithubUrls(text) {
   return [...String(text ?? "").matchAll(STALE_GITHUB_RE)].map((m) => m[0]);
 }
@@ -208,7 +212,14 @@ function checkCatalog({ registry, status, readme, llms, releaseIndex, growthMetr
         message: `${spec.id} repository must match https://github.com/${OWNER}/<slug> (got ${entry.repository})`,
       });
     }
-    if (!String(status ?? "").includes(expected)) {
+    if (isPrivatePackage(entry)) {
+      if (String(status ?? "").includes(expected)) {
+        failures.push({
+          rule: "G2",
+          message: `STATUS.md must not link private repository ${expected}`,
+        });
+      }
+    } else if (!String(status ?? "").includes(expected)) {
       failures.push({
         rule: "G2",
         message: `STATUS.md must include generated link ${expected}`,
@@ -327,11 +338,16 @@ function selfCheck() {
     connectors: FIRST_PARTY.filter((s) => s.list === "connectors").map((s) => ({
       id: s.id,
       repository: githubUrl(s.slug),
+      ...(s.id === "exercise-catalog" ? { package: "exercise-catalog-mcp-private" } : {}),
     })),
     peers: PEERS.map((p) => ({ id: p.id, repository: p.canonical })),
   };
   const goodStatus = [
-    ...FIRST_PARTY.map((s) => `| [${s.id}](${githubUrl(s.slug)}) |`),
+    ...FIRST_PARTY.map((s) =>
+      s.id === "exercise-catalog"
+        ? `| ${s.id} | \`exercise-catalog-mcp-private\` |`
+        : `| [${s.id}](${githubUrl(s.slug)}) |`,
+    ),
     ...PEERS.map((p) => `| [peer](${p.canonical}) |`),
   ].join("\n");
   const goodGrowth = RENAME_ALIASES.map((c) => `{ name: "${c.canonicalSlug}", vertical: "body" },`).join("\n");
@@ -345,6 +361,18 @@ function selfCheck() {
   });
   if (good.length > 0) {
     failures.push(`self-check canonical catalog should pass: ${good.map((f) => f.message).join("; ")}`);
+  }
+
+  const leakedPrivate = checkCatalog({
+    registry: goodRegistry,
+    status: `${goodStatus}\n| [exercise-catalog](${githubUrl("exercise-catalog-mcp")}) |`,
+    readme: "Have an Oura? start with oura-mcp",
+    llms: `Canonical hub: ${HUB}`,
+    releaseIndex: "| [repo](https://github.com/davidmosiah/withings-mcp) |",
+    growthMetrics: goodGrowth,
+  });
+  if (!leakedPrivate.some((f) => f.rule === "G2")) {
+    failures.push("self-check leaked private repository link in STATUS.md should fail G2");
   }
 
   const staleRegistry = {

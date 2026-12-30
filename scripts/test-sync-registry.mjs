@@ -95,3 +95,20 @@ test('informational workflow distinguishes known drift from unavailable reads', 
     });
   }
 });
+
+test('private connectors render plain text in STATUS.md without a public GitHub link', t => {
+  const f = fixture(t);
+  fs.writeFileSync(path.join(f.root, 'registry.json'), JSON.stringify({
+    last_updated: '2026-12-06',
+    connectors: [
+      { name: 'Public Connector', package: 'public-connector', repository: 'https://github.com/davidmosiah/public-connector', npm_version: '1.0.0' },
+      { name: 'Private Connector', package: 'private-connector-private', repository: 'https://github.com/davidmosiah/private-connector' },
+    ],
+  }));
+  const res = f.run(['--status-only'], 'fail');
+  assert.equal(res.status, 0, res.stderr);
+  const statusMd = fs.readFileSync(path.join(f.root, 'STATUS.md'), 'utf8');
+  assert.match(statusMd, /\| \[Public Connector\]\(https:\/\/github\.com\/davidmosiah\/public-connector\) \|/);
+  assert.match(statusMd, /\| Private Connector \| `private-connector-private` \|/);
+  assert.doesNotMatch(statusMd, /https:\/\/github\.com\/davidmosiah\/private-connector/);
+});
