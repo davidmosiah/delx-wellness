@@ -1,7 +1,7 @@
 ## 2026-12-30 — Published packages and independent directories
 
 - Updated the npm catalog for Apple Health and Samsung Health (`0.8.1`) and Google Ads (`0.1.8`).
-- Added Health Vietnam as an independent remote reference in `peers[]`. Thanks to [@pluginmd](https://github.com/pluginmd) for [#22](https://github.com/davidmosiah/delx-wellness/pull/22). The listing does not connect to the service.
+- Added Health Vietnam as an independent remote reference in `peers[]`. Thanks to pluginmd for [the contribution in #22](https://github.com/davidmosiah/delx-wellness/commit/39eb2d341a6ddb461983ab2bb3bf4439c57a8645). The listing does not connect to the service.
 - Removed the private lab link from the generated status table and added a regression test.
 
 ## 2026-10-07 — Canonical GitHub slugs re-verified
