@@ -4,7 +4,19 @@
 
 Checked on December 30, 2026. The table links each package to its npm version. A version in the GitHub column links to a public release with the same version. A repository link alone makes no release claim.
 
-Use [the registry](../registry.json) to select a connector and [provider status](provider-status.md) to check its requirements. Fitbit and Strava are archived. For Withings, the [v0.7.0 GitHub release](https://github.com/davidmosiah/withings-mcp/releases/tag/v0.7.0) is separate from the version available through npm.
+Use [the registry](../registry.json) to select a connector and [provider status](provider-status.md) to check its requirements. Fitbit and Strava are archived. See [verified directory links](mcp-directory-submissions.md) for Glama, PulseMCP and the status of each community entry.
+
+### Newer archives on GitHub
+
+These releases include a downloadable package with separate installation instructions and checksums. Ordinary npm installs still resolve to earlier versions.
+
+- [Withings 0.7.0](https://github.com/davidmosiah/withings-mcp/releases/tag/v0.7.0) · npm 0.6.0
+- [Wellness CGM 0.7.0](https://github.com/davidmosiah/wellness-cgm-mcp/releases/tag/v0.7.0) · npm 0.6.4
+- [YouTube Shorts Agent 0.2.0](https://github.com/davidmosiah/youtube-shorts-agent/releases/tag/v0.2.0) · npm 0.1.9
+- [Delx Wellness for Hermes 0.4.0](https://github.com/davidmosiah/delx-wellness-hermes/releases/tag/v0.4.0) · npm 0.3.11
+- [Delx Wellness for OpenClaw 0.3.0](https://github.com/davidmosiah/delx-wellness-openclaw/releases/tag/v0.3.0) · npm 0.2.3
+
+### Published packages
 
 | Project | npm package | npm version | GitHub |
 |---|---|---|---|

@@ -3,8 +3,10 @@ Agent-first open-source project by David Mosiah.
 Repository: https://github.com/davidmosiah/delx-wellness
 Homepage: https://wellness.delx.ai
 Canonical hub: https://github.com/davidmosiah/delx-wellness
-Primary setup command: npx -y delx-wellness-hermes setup
-OpenClaw setup command: npx -y delx-wellness-openclaw setup
+Primary setup command: npx -y delx-wellness-hermes setup --connectors nourish
+OpenClaw setup command: npx -y delx-wellness-openclaw setup --connectors nourish
+Choose providers explicitly on new profiles. Preview with --dry-run and back up existing settings before updates.
+Directory records: https://github.com/davidmosiah/delx-wellness/blob/main/docs/mcp-directory-submissions.md
 MCP command: see README
 Agent surfaces:
 - Registry includes WHOOP, Oura, Garmin, Strava, Fitbit, Google Health, Withings, Apple Health, Samsung Health, Polar, Eight Sleep, Wellness Air, CGM, Cycle Coach and Nourish (TACO 4 pt-BR from 0.7.0).

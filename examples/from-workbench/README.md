@@ -10,7 +10,7 @@ Wire servers first, then drop these rules into the agent:
 | Path | What it is |
 |---|---|
 | [Run it in your agent](../../README.md#run-it-in-your-agent) | Hub install matrix for Claude, Cursor, ChatGPT, Codex, Hermes, OpenClaw, Goose |
-| [`delx-wellness-hermes`](https://github.com/davidmosiah/delx-wellness-hermes) | One-command Hermes profile pack (`npx -y delx-wellness-hermes setup`) |
+| [`delx-wellness-hermes`](https://github.com/davidmosiah/delx-wellness-hermes) | One-command Hermes profile pack (`npx -y delx-wellness-hermes setup --connectors nourish`) |
 | [`delx-living-body`](https://github.com/davidmosiah/delx-living-body) | One-entry meta-MCP that auto-detects installed connectors (`npx -y delx-living-body`) |
 
 | File | Use it as |

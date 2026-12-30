@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
- * Curl known public listing URLs. Does not submit anything (OSS-300 #54).
+ * Check known public URLs without submitting any listings.
  */
 const urls = [
   "https://github.com/davidmosiah/delx-wellness",
   "https://github.com/davidmosiah/google-health-mcp",
-  "https://www.npmjs.com/package/google-health-mcp-unofficial",
-  "https://www.npmjs.com/package/delx-living-body",
-  "https://www.npmjs.com/package/wellness-nourish",
-  "https://www.npmjs.com/package/delx-memory",
-  "https://www.npmjs.com/package/mcp-scorecard",
+  "https://registry.npmjs.org/google-health-mcp-unofficial/latest",
+  "https://registry.npmjs.org/delx-living-body/latest",
+  "https://registry.npmjs.org/wellness-nourish/latest",
+  "https://registry.npmjs.org/delx-memory/latest",
+  "https://registry.npmjs.org/mcp-scorecard/latest",
   "https://wellness.delx.ai"
 ];
 
@@ -17,14 +17,21 @@ const rows = [];
 for (const url of urls) {
   try {
     const res = await fetch(url, {
-      method: "HEAD",
+      method: "GET",
       redirect: "follow",
       headers: { "user-agent": "delx-listed-check/1.0" },
       signal: AbortSignal.timeout(15_000)
     });
-    // npm/GitHub often 403 HEAD to bots; treat 2xx/3xx/403 as "URL exists".
-    const reachable = res.ok || res.status === 403 || (res.status >= 300 && res.status < 400);
-    rows.push({ url, status: res.status, ok: reachable });
+    const isPackage = new URL(url).hostname === "registry.npmjs.org";
+    const row = { url, status: res.status, ok: res.ok };
+    if (isPackage && res.ok) {
+      const info = await res.json();
+      row.ok = info.name === new URL(url).pathname.split("/")[1] && Boolean(info.version);
+      if (row.ok) row.version = info.version;
+    } else {
+      await res.body?.cancel();
+    }
+    rows.push(row);
   } catch (error) {
     rows.push({ url, status: null, ok: false, error: String(error).slice(0, 200) });
   }
@@ -32,7 +39,7 @@ for (const url of urls) {
 
 const out = {
   generated_at: new Date().toISOString(),
-  note: "HEAD status only. Not a popularity metric. Directory PRs still need owner OK.",
+  note: "Reachability and published npm versions only. A denied request remains unverified.",
   rows
 };
 process.stdout.write(`${JSON.stringify(out, null, 2)}\n`);

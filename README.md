@@ -5,8 +5,8 @@
 </div>
 
 <h3 align="center">
-  The agent-first protocol layer for real-world body context.<br>
-  Give your AI agent your sleep, HRV, workouts and food &mdash; all local-first, all read-only.
+  Connect wearables, local exports and food logs to your agent.<br>
+  Choose your sources and review the permissions for each connector.
 </h3>
 
 <p align="center">
@@ -14,7 +14,7 @@
   <a href="https://github.com/davidmosiah/delx-wellness/stargazers"><img src="https://img.shields.io/github/stars/davidmosiah/delx-wellness?style=for-the-badge&labelColor=0F172A&color=FBBF24&logo=github" alt="GitHub stars" /></a>
   <a href="https://github.com/davidmosiah/delx-wellness/actions"><img src="https://img.shields.io/github/actions/workflow/status/davidmosiah/delx-wellness/ci.yml?branch=main&style=for-the-badge&labelColor=0F172A&label=CI" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-22C55E?style=for-the-badge&labelColor=0F172A" alt="License MIT" /></a>
-  <a href="https://www.npmjs.com/~davidmosiah"><img src="https://img.shields.io/badge/NPM-published_packages-CB3837?style=for-the-badge&labelColor=0F172A&logo=npm&logoColor=white" alt="npm packages" /></a>
+  <a href="docs/release-index.md"><img src="https://img.shields.io/badge/NPM-published_packages-CB3837?style=for-the-badge&labelColor=0F172A&logo=npm&logoColor=white" alt="npm packages" /></a>
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/BUILT_FOR-MCP-7C3AED?style=for-the-badge&labelColor=0F172A" alt="Built for MCP" /></a>
 </p>
 
@@ -50,7 +50,7 @@ Three connectors carry most of the value. Start with the one that matches your s
 - **[`wellness-nourish`](https://github.com/davidmosiah/wellness-nourish)** &mdash; food search, barcode lookup, intake and hydration. Zero-credential, runs offline in ~30 seconds.
   `npx -y wellness-nourish doctor`
 
-> **Catalog of 16 public connectors** · machine-readable in [`registry.json`](registry.json) · human snapshot in [`STATUS.md`](STATUS.md). Includes WHOOP, Oura, Strava, Fitbit, Withings, Apple Health, Samsung Health, Polar, Eight Sleep, CGM, Cycle Coach and Air. Fitbit and Strava are archived. Their npm versions are listed for existing installations. When multiple devices report the same sleep or workout, check the overlap before adding totals. A non-wellness [`google-ads-mcp-unofficial`](https://github.com/davidmosiah/google-ads-mcp-unofficial) is also cataloged as an agent tool for the Delx reach surface. Independent **peer** hops live in `registry.json` `peers[]` — they are not first-party connectors.
+> [Compare 12 active connectors](https://wellness.delx.ai/connectors) or [browse the 27 verified directory entries](docs/mcp-directory-submissions.md). [STATUS.md](STATUS.md) and [registry.json](registry.json) also cover Nourish, agent profiles, other tools and archived packages. For older installations, see the [Fitbit](https://wellness.delx.ai/guides/fitbit-mcp-for-ai-agents) and [Strava](https://wellness.delx.ai/guides/strava-mcp-for-ai-agents) migration guides. Check for overlap before combining sleep or workouts from different devices.
 
 ---
 
@@ -76,19 +76,21 @@ The lowest-friction path for **generic MCP clients** (Claude Desktop, Cursor, Ch
 npx -y delx-living-body
 ```
 
-The fastest path for **runtime-native agents** is a **profile pack** — one command creates a local-first wellness profile with onboarding, skills, MCP presets and setup checks for every connector:
+For migration checks and updated defaults, download [Hermes 0.4.0](https://github.com/davidmosiah/delx-wellness-hermes/releases/tag/v0.4.0) or [OpenClaw 0.3.0](https://github.com/davidmosiah/delx-wellness-openclaw/releases/tag/v0.3.0) from GitHub.
+
+For **Hermes or OpenClaw**, these commands create a new local profile with the Nourish preset. Choose one runtime. Keep the preset list explicit because older versions can enable archived packages. Add `--dry-run` to preview the setup and back up existing profiles before changing them.
 
 ```bash
 # Hermes
-npx -y delx-wellness-hermes setup
+npx -y delx-wellness-hermes setup --connectors nourish
 hermes -p delx-wellness -z "$(npx -y delx-wellness-hermes operator --prompt-only)"
 
 # OpenClaw
-npx -y delx-wellness-openclaw setup
+npx -y delx-wellness-openclaw setup --connectors nourish
 openclaw --profile delx-wellness agent --local --message "$(npx -y delx-wellness-openclaw operator --prompt-only)"
 ```
 
-The setup wizard walks you through choosing which providers to wire up, checks the local Nourish preset (no OAuth required), and prints the next commands for model setup and per-provider auth. The [Hermes Daily Operator](docs/hermes-daily-operator.md) and [OpenClaw Daily Operator](docs/openclaw-daily-operator.md) then turn available context into one daily read, evidence bullets, one training/recovery action, one nutrition action, and a missing-setup checklist. More runnable loops live in [Operator Recipes](docs/operator-recipes.md).
+To include Oura on a new profile, use `--connectors nourish,oura`. Complete provider authorization separately. Nourish works without OAuth. The [Hermes Daily Operator](docs/hermes-daily-operator.md) and [OpenClaw Daily Operator](docs/openclaw-daily-operator.md) then turn available context into one daily read, evidence bullets, one training/recovery action, one nutrition action, and a missing-setup checklist. More runnable loops live in [Operator Recipes](docs/operator-recipes.md).
 
 > Agents should start with `agent_manifest`, `connection_status` or `capabilities` when a connector exposes them (or `living_body_status` when running the meta-MCP). For the public thesis behind this stack, read [Why local-first wellness agents need MCP](https://github.com/davidmosiah/davidmosiah/blob/main/docs/local-first-wellness-agents.md).
 
@@ -96,17 +98,18 @@ The setup wizard walks you through choosing which providers to wire up, checks t
 
 ## Run it in your agent
 
-Every connector is a standalone npm package with a guided setup CLI. Install the ones you want, then drop one config example into your client. Each connector handles its own credentials locally — nothing is shared with the MCP client and no token ever leaves your machine.
+Install only the connectors you need. Keep credentials out of chat. Tool results may be sent to your chosen client or model, so check the [provider requirements](docs/provider-status.md) first.
 
-**Install (pick the connectors you want):**
+For Withings, read the [provider terms](https://static.withings.com/content/api/terms-of-use/index.html) before connecting. See [Withings 0.7.0](https://github.com/davidmosiah/withings-mcp/releases/tag/v0.7.0) for package verification and setup.
+
+**Install only the connectors you plan to use**
 
 ```bash
-npx -y google-health-mcp-unofficial setup && npx -y google-health-mcp-unofficial auth  # discovery magnet — GH API v4
-npx -y garmin-mcp-unofficial        setup --auth          # highest scorecard — Body Battery, readiness
+npx -y google-health-mcp-unofficial setup && npx -y google-health-mcp-unofficial auth
+npx -y garmin-mcp-unofficial        setup --auth          # Body Battery and readiness
 npx -y wellness-nourish             manifest              # zero-credential, ~30s
 npx -y whoop-mcp-unofficial         setup && npx -y whoop-mcp-unofficial         auth
 npx -y oura-mcp-unofficial          setup && npx -y oura-mcp-unofficial          auth
-npx -y withings-mcp-unofficial      setup && npx -y withings-mcp-unofficial      auth
 npx -y polar-mcp-unofficial         setup && npx -y polar-mcp-unofficial         auth
 npx -y apple-health-mcp-unofficial  setup --export-path /path/to/export.zip
 npx -y samsung-health-mcp-unofficial setup --export-path /path/to/SamsungHealth
@@ -178,7 +181,7 @@ Have a Xiaomi / Mi Fitness? → see peer mi-fitness-data-bridge (not Delx-operat
 Looking for Vietnam facility listings? → see health-vietnam (independent remote service, public queries only)
 Have an Oura?               → start with oura-mcp          (readiness, sleep, activity, HRV)
 Have an Eight Sleep?       → start with eight-sleep-mcp   (sleep trends, bed temperature, alarms)
-Have Withings devices?     → start with withings-mcp      (body measures, sleep, activity, heart)
+Have Withings devices?     → review the API terms linked in docs/provider-status.md
 Have an Apple Health export?→ add apple-health-mcp       (local export activity, sleep, HRV, workouts)
 Have a Galaxy Watch export? → add samsung-health-mcp     (local CSV activity, sleep, HRV, workouts)
 Have a Polar device?       → start with polar-mcp         (Nightly Recharge, training load, PPI/HRV)
@@ -188,7 +191,7 @@ Tracking food?             → add wellness-nourish        (food search, barcode
 Tracking glucose?          → add wellness-cgm-mcp        (Dexcom glucose, time-in-range, meal response)
 Tracking a menstrual cycle?→ add wellness-cycle-coach    (phase detection, phase nutrition & training)
 Care about room air?       → add wellness-air            (AQI, PM2.5, CO₂ — pair with sleep data)
-Multiple devices?          → install several. Each is independent and read-only.
+Multiple devices?          → review permissions and check for overlapping data sources.
 Want one entry for all?    → add delx-living-body        (auto-detects the above; one unified surface)
 ```
 
@@ -246,8 +249,8 @@ The [scorecard comparison](docs/scorecard-compare.md) records a past review of t
 | `samsung-health-mcp-unofficial` | 🥇 100/100 (A) |
 | `apple-health-mcp-unofficial` | 🥇 100/100 (A) |
 | `oura-mcp-unofficial` | 🥇 100/100 (A) |
-| `strava-mcp-unofficial` | 🥇 100/100 (A) |
-| `fitbit-mcp-unofficial` | 🥇 100/100 (A) |
+| `strava-mcp-unofficial` (archived) | 🥇 100/100 (A) |
+| `fitbit-mcp-unofficial` (archived) | 🥇 100/100 (A) |
 | `withings-mcp-unofficial` | 🥇 100/100 (A) |
 | `polar-mcp-unofficial` | 🥇 100/100 (A) |
 | `eight-sleep-mcp-unofficial` | 🥇 100/100 (A) |
@@ -267,7 +270,7 @@ The [scorecard comparison](docs/scorecard-compare.md) records a past review of t
 
 | Layer | Public | Notes |
 |---|:---:|---|
-| Local provider connectors | ✅ | Individual MCP servers (WHOOP · Oura · Garmin · Strava · Fitbit · Google Health · Withings · Apple Health · Samsung Health · Polar · Eight Sleep · Nourish · Air · Cycle Coach · CGM) |
+| Local provider connectors | ✅ | Individual MCP servers (WHOOP · Oura · Garmin · Google Health · Withings · Apple Health · Samsung Health · Polar · Eight Sleep · Nourish · Air · Cycle Coach · CGM) |
 | Meta-MCP (install-all) | ✅ | [`delx-living-body`](https://github.com/davidmosiah/delx-living-body) &mdash; auto-detects and composes the connectors above |
 | Hermes profile pack | ✅ | [`delx-wellness-hermes`](https://github.com/davidmosiah/delx-wellness-hermes) &mdash; one-command setup |
 | Connector registry & docs | ✅ | This repository |

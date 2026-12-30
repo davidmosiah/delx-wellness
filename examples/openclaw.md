@@ -1,11 +1,13 @@
 # OpenClaw Example
 
-## Recommended profile setup
+## Start a new profile
+
+These commands create a profile with Nourish. Preview the setup with `--dry-run`. For an existing profile, back it up and review the [migration checks](https://github.com/davidmosiah/delx-wellness-openclaw/releases/tag/v0.3.0) before making changes.
 
 If you want the full wellness agent experience in OpenClaw, use the Delx Wellness OpenClaw profile pack. It creates a dedicated `delx-wellness` profile with onboarding, SOUL.md, AGENTS.md, wellness skills, MCP presets and setup checks.
 
 ```bash
-npx -y delx-wellness-openclaw setup
+npx -y delx-wellness-openclaw setup --connectors nourish
 openclaw --profile delx-wellness agent --local --message "Open Delx Wellness onboarding"
 ```
 
@@ -37,11 +39,11 @@ OpenClaw stores MCP servers under `mcp.servers` in `~/.openclaw-<profile>/opencl
 }
 ```
 
-For the full stack, prefer:
+For a new profile with both presets shown above, preview the selection first. Complete WHOOP authorization separately.
 
 ```bash
-npx -y delx-wellness-openclaw setup --dry-run
-npx -y delx-wellness-openclaw setup
+npx -y delx-wellness-openclaw setup --connectors nourish,whoop --dry-run
+npx -y delx-wellness-openclaw setup --connectors nourish,whoop
 ```
 
 ## Verify before using

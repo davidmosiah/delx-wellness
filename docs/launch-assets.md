@@ -1,9 +1,10 @@
 # Delx Wellness Launch Assets
 
-**Updated:** 2026-08-08
+**Historical drafts from August 8, 2026**
 
-Use these when you want a **public post**. Prefer **one channel per day**, one
-primary CTA. Full DIY growth rules: [`honest-growth-playbook.md`](./honest-growth-playbook.md).
+Use the [current release index](release-index.md) and [setup guide](../README.md#run-it-in-your-agent) for new installations. Recheck all version numbers, open requests and claims before reusing a draft.
+
+See [`honest-growth-playbook.md`](./honest-growth-playbook.md).
 
 ## Published
 
@@ -20,7 +21,7 @@ Source archive: [`drafts/2026-08-agent-safe-series-v1-post.md`](./drafts/2026-08
 | MCP / agent builders | Star hub [`delx-wellness`](https://github.com/davidmosiah/delx-wellness) | Try series tools / scorecard |
 | Wearable / Fitbit / Pixel | Install GH + redacted coverage via beta [#2](https://github.com/davidmosiah/google-health-mcp/issues/2) | Hub registry |
 | Nutrition / no-OAuth | `npx -y wellness-nourish@0.8.0` | Hub |
-| Hermes users | `npx -y delx-wellness-hermes@0.3.7 setup` | living-body `0.3.5` |
+| Hermes users | `npx -y delx-wellness-hermes@0.3.11 setup --connectors nourish` | living-body `0.3.7` |
 
 ## One-minute demo script
 

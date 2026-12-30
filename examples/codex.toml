@@ -1,4 +1,5 @@
-# Paste into ~/.codex/config.toml or add with `codex mcp add`.
+# Copy only the sections you use into ~/.codex/config.toml.
+# Review provider requirements in ../docs/provider-status.md first.
 
 [mcp_servers.whoop]
 command = "npx"
@@ -12,21 +13,9 @@ args = ["-y", "garmin-mcp-unofficial"]
 command = "npx"
 args = ["-y", "oura-mcp-unofficial"]
 
-[mcp_servers.strava]
-command = "npx"
-args = ["-y", "strava-mcp-unofficial"]
-
-[mcp_servers.fitbit]
-command = "npx"
-args = ["-y", "fitbit-mcp-unofficial"]
-
 [mcp_servers.google_health]
 command = "npx"
 args = ["-y", "google-health-mcp-unofficial"]
-
-[mcp_servers.withings]
-command = "npx"
-args = ["-y", "withings-mcp-unofficial"]
 
 [mcp_servers.apple_health]
 command = "npx"

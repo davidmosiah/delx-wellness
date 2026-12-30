@@ -1,14 +1,13 @@
 # OpenClaw Daily Operator
 
-This is the fastest path from "I installed the stack" to "my agent did
-something useful today." It uses `delx-wellness-openclaw@0.2.0` and the Daily
-Operator prompt shipped in that package. It is part of the
-[Operator Recipes](operator-recipes.md) catalog.
+Use the OpenClaw profile pack to run a daily check with the sources you choose. See [Operator Recipes](operator-recipes.md) for more workflows.
 
 ## Install
 
+Start a new profile with just Nourish. Preview the configuration with `--dry-run`. To include a wearable, pass its preset ID explicitly, for example `--connectors nourish,oura`. Back up existing settings before changing them.
+
 ```bash
-npx -y delx-wellness-openclaw setup
+npx -y delx-wellness-openclaw setup --connectors nourish
 openclaw --profile delx-wellness models
 ```
 
@@ -46,9 +45,7 @@ running the full setup again.
 
 ## No-OAuth First Run
 
-If WHOOP, Garmin, Oura, Strava, Fitbit, Google Health, Withings, Apple Health,
-Samsung Health, Polar, or other providers are not connected yet, start with
-Nourish:
+You can try this prompt with Nourish before connecting a wearable.
 
 ```text
 Run the Delx Wellness Daily Operator loop, but use Nourish first. Estimate a
