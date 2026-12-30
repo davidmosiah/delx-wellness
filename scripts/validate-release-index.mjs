@@ -10,6 +10,7 @@
  */
 
 import fs from 'node:fs';
+import { fetchJson } from './release-request.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -71,26 +72,6 @@ function parseReleaseRows(markdown) {
     });
   }
   return rows;
-}
-
-async function fetchJson(url, headers = {}) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15_000);
-  try {
-    const response = await fetch(url, {
-      headers: {
-        'user-agent': 'delx-release-index-validator/1.0',
-        ...headers,
-      },
-      signal: controller.signal,
-    });
-    if (!response.ok) {
-      fail(`${url} returned ${response.status} ${response.statusText}`);
-    }
-    return await response.json();
-  } finally {
-    clearTimeout(timeout);
-  }
 }
 
 async function verifyNpm(row) {
