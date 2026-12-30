@@ -1,55 +1,50 @@
 # Verified Release Index
 
-This page tracks strategic Delx open-source releases. Last reconcile: **2026-08-28**.
+## Published versions
 
-Canonical connector versions: [`registry.json`](../registry.json) via `node scripts/sync-registry.mjs` (single source). This index must not lag the registry on the packages that have a matching GitHub Release.
+Checked on December 30, 2026. The table links each package to its npm version. A version in the GitHub column links to a public release with the same version. A repository link alone makes no release claim.
 
-## Strategic verified releases (CI format)
+Use [the registry](../registry.json) to select a connector and [provider status](provider-status.md) to check its requirements. Fitbit and Strava are archived. For Withings, the [v0.7.0 GitHub release](https://github.com/davidmosiah/withings-mcp/releases/tag/v0.7.0) is separate from the version available through npm.
 
-Rows below are validated by `node scripts/validate-release-index.mjs` (npm URL + GitHub Release tag).
+| Project | npm package | npm version | GitHub |
+|---|---|---|---|
+| Apple Health | [`apple-health-mcp-unofficial`](https://www.npmjs.com/package/apple-health-mcp-unofficial/v/0.8.1) | `0.8.1` | [v0.8.1](https://github.com/davidmosiah/apple-health-mcp/releases/tag/v0.8.1) |
+| Delx Living Body | [`delx-living-body`](https://www.npmjs.com/package/delx-living-body/v/0.3.7) | `0.3.7` | [v0.3.7](https://github.com/davidmosiah/delx-living-body/releases/tag/v0.3.7) |
+| Delx MCP Kit | [`delx-mcp-kit`](https://www.npmjs.com/package/delx-mcp-kit/v/0.2.0) | `0.2.0` | [Repository](https://github.com/davidmosiah/delx-mcp-kit) |
+| Delx MCP Server | [`delx-mcp-server`](https://www.npmjs.com/package/delx-mcp-server/v/0.3.3) | `0.3.3` | [v0.3.3](https://github.com/davidmosiah/delx-mcp-server/releases/tag/v0.3.3) |
+| Delx Memory | [`delx-memory`](https://www.npmjs.com/package/delx-memory/v/0.4.2) | `0.4.2` | [v0.4.2](https://github.com/davidmosiah/delx-memory/releases/tag/v0.4.2) |
+| Delx Wellness for Hermes | [`delx-wellness-hermes`](https://www.npmjs.com/package/delx-wellness-hermes/v/0.3.11) | `0.3.11` | [v0.3.11](https://github.com/davidmosiah/delx-wellness-hermes/releases/tag/v0.3.11) |
+| Delx Wellness for OpenClaw | [`delx-wellness-openclaw`](https://www.npmjs.com/package/delx-wellness-openclaw/v/0.2.3) | `0.2.3` | [v0.2.3](https://github.com/davidmosiah/delx-wellness-openclaw/releases/tag/v0.2.3) |
+| Eight Sleep | [`eight-sleep-mcp-unofficial`](https://www.npmjs.com/package/eight-sleep-mcp-unofficial/v/0.2.13) | `0.2.13` | [v0.2.13](https://github.com/davidmosiah/eight-sleep-mcp/releases/tag/v0.2.13) |
+| Fitbit | [`fitbit-mcp-unofficial`](https://www.npmjs.com/package/fitbit-mcp-unofficial/v/0.7.0) | `0.7.0` | [Archived repository](https://github.com/davidmosiah/fitbit-mcp) |
+| Garmin Connect | [`garmin-mcp-unofficial`](https://www.npmjs.com/package/garmin-mcp-unofficial/v/0.8.0) | `0.8.0` | [v0.8.0](https://github.com/davidmosiah/garmin-mcp/releases/tag/v0.8.0) |
+| Google Ads MCP | [`google-ads-mcp-unofficial`](https://www.npmjs.com/package/google-ads-mcp-unofficial/v/0.1.8) | `0.1.8` | [v0.1.8](https://github.com/davidmosiah/google-ads-mcp-unofficial/releases/tag/v0.1.8) |
+| Google Health | [`google-health-mcp-unofficial`](https://www.npmjs.com/package/google-health-mcp-unofficial/v/0.8.0) | `0.8.0` | [v0.8.0](https://github.com/davidmosiah/google-health-mcp/releases/tag/v0.8.0) |
+| MCP Scorecard | [`mcp-scorecard`](https://www.npmjs.com/package/mcp-scorecard/v/0.5.13) | `0.5.13` | [v0.5.13](https://github.com/davidmosiah/mcp-scorecard/releases/tag/v0.5.13) |
+| Oura Ring | [`oura-mcp-unofficial`](https://www.npmjs.com/package/oura-mcp-unofficial/v/0.8.0) | `0.8.0` | [v0.8.0](https://github.com/davidmosiah/oura-mcp/releases/tag/v0.8.0) |
+| Polar | [`polar-mcp-unofficial`](https://www.npmjs.com/package/polar-mcp-unofficial/v/0.6.0) | `0.6.0` | [v0.6.0](https://github.com/davidmosiah/polar-mcp/releases/tag/v0.6.0) |
+| Samsung Health | [`samsung-health-mcp-unofficial`](https://www.npmjs.com/package/samsung-health-mcp-unofficial/v/0.8.1) | `0.8.1` | [v0.8.1](https://github.com/davidmosiah/samsung-health-mcp/releases/tag/v0.8.1) |
+| Strava | [`strava-mcp-unofficial`](https://www.npmjs.com/package/strava-mcp-unofficial/v/0.7.0) | `0.7.0` | [Archived repository](https://github.com/davidmosiah/strava-mcp) |
+| Wellness Air | [`wellness-air`](https://www.npmjs.com/package/wellness-air/v/0.8.0) | `0.8.0` | [v0.8.0](https://github.com/davidmosiah/wellness-air/releases/tag/v0.8.0) |
+| Wellness CGM | [`wellness-cgm-mcp`](https://www.npmjs.com/package/wellness-cgm-mcp/v/0.6.4) | `0.6.4` | [v0.6.4](https://github.com/davidmosiah/wellness-cgm-mcp/releases/tag/v0.6.4) |
+| Wellness Cycle Coach | [`wellness-cycle-coach`](https://www.npmjs.com/package/wellness-cycle-coach/v/0.5.0) | `0.5.0` | [v0.5.0](https://github.com/davidmosiah/wellness-cycle-coach/releases/tag/v0.5.0) |
+| Nourish MCP | [`wellness-nourish`](https://www.npmjs.com/package/wellness-nourish/v/0.9.0) | `0.9.0` | [v0.9.0](https://github.com/davidmosiah/wellness-nourish/releases/tag/v0.9.0) |
+| WHOOP | [`whoop-mcp-unofficial`](https://www.npmjs.com/package/whoop-mcp-unofficial/v/0.7.0) | `0.7.0` | [v0.7.0](https://github.com/davidmosiah/whoop-mcp/releases/tag/v0.7.0) |
+| Withings | [`withings-mcp-unofficial`](https://www.npmjs.com/package/withings-mcp-unofficial/v/0.6.0) | `0.6.0` | [Repository](https://github.com/davidmosiah/withings-mcp) |
+
+## Historical release checks
+
+The following earlier versions retain their original test records. The table above lists the current npm versions. The release validator checks the historical npm and GitHub links and the current table against the registry.
 
 | Project | npm package | npm version | GitHub Release | Verification |
 |---|---|---|---|---|
 | Google Health MCP | [`google-health-mcp-unofficial`](https://www.npmjs.com/package/google-health-mcp-unofficial/v/0.7.7) | `0.7.7` | [`v0.7.7`](https://github.com/davidmosiah/google-health-mcp/releases/tag/v0.7.7) | `npm test` + prod audit + pack dry-run |
 | Garmin MCP | [`garmin-mcp-unofficial`](https://www.npmjs.com/package/garmin-mcp-unofficial/v/0.7.5) | `0.7.5` | [`v0.7.5`](https://github.com/davidmosiah/garmin-mcp/releases/tag/v0.7.5) | `npm test` + prod audit + pack dry-run |
 
-## Series fleet (agent-safe-series/v1) — npm pins
+## Maintainer checklist
 
-| Project | npm package | npm version |
-|---|---|---:|
-| Garmin MCP | [`garmin-mcp-unofficial`](https://www.npmjs.com/package/garmin-mcp-unofficial/v/0.7.5) | `0.7.5` |
-| Strava MCP | [`strava-mcp-unofficial`](https://www.npmjs.com/package/strava-mcp-unofficial/v/0.6.3) | `0.6.3` |
-| Fitbit MCP | [`fitbit-mcp-unofficial`](https://www.npmjs.com/package/fitbit-mcp-unofficial/v/0.6.2) | `0.6.2` |
-| Polar MCP | [`polar-mcp-unofficial`](https://www.npmjs.com/package/polar-mcp-unofficial/v/0.5.2) | `0.5.2` |
-| Google Health MCP | [`google-health-mcp-unofficial`](https://www.npmjs.com/package/google-health-mcp-unofficial/v/0.7.7) | `0.7.7` |
-| Delx Wellness Hermes | [`delx-wellness-hermes`](https://www.npmjs.com/package/delx-wellness-hermes/v/0.3.11) | `0.3.11` |
-
-## Wellness stack — npm pins (registry-synced)
-
-| Project | npm package | npm version | GitHub | Verification |
-|---|---|---:|---|---|
-| Delx Living Body | [`delx-living-body`](https://www.npmjs.com/package/delx-living-body/v/0.3.6) | `0.3.6` | [repo](https://github.com/davidmosiah/delx-living-body) | `npm view` + registry sync |
-| Wellness Nourish | [`wellness-nourish`](https://www.npmjs.com/package/wellness-nourish/v/0.8.2) | `0.8.2` | [repo](https://github.com/davidmosiah/wellness-nourish) | `npm view` + registry sync |
-| WHOOP MCP | [`whoop-mcp-unofficial`](https://www.npmjs.com/package/whoop-mcp-unofficial/v/0.6.4) | `0.6.4` | [repo](https://github.com/davidmosiah/whoop-mcp) | `npm view` + registry sync |
-| Withings MCP | [`withings-mcp-unofficial`](https://www.npmjs.com/package/withings-mcp-unofficial/v/0.5.3) | `0.5.3` | [repo](https://github.com/davidmosiah/withings-mcp) | `npm view` + registry sync |
-
-## Infrastructure — npm pins
-
-| Project | npm package | npm version | Verification |
-|---|---|---:|---|
-| MCP Scorecard | [`mcp-scorecard`](https://www.npmjs.com/package/mcp-scorecard/v/0.5.10) | `0.5.10` | `npm view` + GH Release |
-| Delx MCP Kit | [`delx-mcp-kit`](https://www.npmjs.com/package/delx-mcp-kit/v/0.2.0) | `0.2.0` | `npm view` + registry sync |
-| Delx Memory | [`delx-memory`](https://www.npmjs.com/package/delx-memory/v/0.4.0) | `0.4.0` | `npm view` + registry sync |
-| Delx MCP Server | [`delx-mcp-server`](https://www.npmjs.com/package/delx-mcp-server/v/0.3.2) | `0.3.2` | `npm view` + registry sync |
-| Delx Wellness Hermes | [`delx-wellness-hermes`](https://www.npmjs.com/package/delx-wellness-hermes/v/0.3.11) | `0.3.11` | `npm view` + registry sync |
-
-## Maintainer rule
-
-After publishing a package:
-
-1. Push the release commit and tag.
-2. Verify `npm view <package> version dist-tags.latest`.
-3. Create a GitHub Release for the tag when strategic.
-4. Run `node scripts/sync-registry.mjs` in this repo.
-5. Add/update a **Strategic verified releases** row when tag + npm match.
-6. Run `node scripts/validate-release-index.mjs`.
+1. Verify the tagged commit, release assets and published package.
+2. Check the npm `latest` tag and run `node scripts/sync-registry.mjs`.
+3. Update the published versions table and confirm the linked GitHub releases.
+4. Record test and audit evidence for strategic releases. Keep historical checks separate from current installation instructions.
+5. Run `npm test` and `node --test scripts/test-sync-registry.mjs` before publishing a catalog change.

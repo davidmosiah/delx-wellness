@@ -152,8 +152,34 @@ function verifyStatic(row) {
   }
 }
 
+// The current table and the historical validation rows have separate purposes.
+// Never let a historical version accidentally satisfy the current registry check.
+function verifyCatalogPins(markdown) {
+  const section = markdown.split('## Published versions')[1]?.split('## Historical release checks')[0];
+  if (!section) fail('Missing published versions section');
+  const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'registry.json'), 'utf8'));
+  const entries = [...registry.agent_profiles, ...registry.meta_connectors, ...registry.connectors];
+  for (const entry of entries) {
+    const pkg = entry.package;
+    if (!pkg || pkg.endsWith('-private')) continue;
+    const version = entry.npm_version;
+    const rows = section.split('\n').filter((line) => line.includes('| [`' + pkg + '`]('));
+    const npm = 'https://www.npmjs.com/package/' + pkg + '/v/' + version;
+    if (rows.length !== 1 || !version || !rows[0].includes('](' + npm + ') | `' + version + '` | ')) {
+      fail(pkg + ': expected one published row matching registry.json at ' + version);
+    }
+    const source = rows[0].split('|').at(-2).trim();
+    const release = entry.repository + '/releases/tag/v' + version;
+    if (!['[Repository](' + entry.repository + ')', '[Archived repository](' + entry.repository + ')',
+          '[v' + version + '](' + release + ')'].includes(source)) {
+      fail(pkg + ': incorrect source or GitHub release');
+    }
+  }
+}
+
 async function main() {
   const markdown = fs.readFileSync(RELEASE_INDEX_PATH, 'utf8');
+  verifyCatalogPins(markdown);
   const rows = parseReleaseRows(markdown);
   if (rows.length === 0) fail('docs/release-index.md has no release rows');
 

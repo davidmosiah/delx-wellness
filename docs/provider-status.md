@@ -5,8 +5,8 @@ This matrix tracks public connector readiness. It is intentionally conservative:
 | Provider | Public connector | Quality | Current role | Main risk |
 | --- | --- | --- | --- | --- |
 | WHOOP | Active | `context_ready` | Recovery, strain, sleep, workouts, normalized wellness_context | OAuth approval and API scope limits for hosted use. |
-| Strava | Active | `context_ready` | Activities, streams, routes, normalized training_context | App-level rate limits and GPS privacy. |
-| Fitbit | Active | `agent_ready` | Activity, sleep, heart rate, HRV, nutrition | Google/Fitbit platform migration and scope changes. |
+| Strava | Archived | `context_ready` | Activities, streams, routes, normalized training_context | App-level rate limits and GPS privacy. |
+| Fitbit | Archived | `agent_ready` | Activity, sleep, heart rate, HRV, nutrition | Google/Fitbit platform migration and scope changes. |
 | Google Health | Active | `agent_ready` | Google Health API v4 identity, profile, settings, data points, reconcile, rollups and summaries | API is live for builders but still evolving; check Google's release notes for scope and data-type changes before production launch decisions. |
 | Garmin Connect | Active | `context_ready` | Sleep, HRV, Body Battery, stress, activities, normalized wellness_context | Unofficial personal auth can drift; official Garmin Health is partner-gated. |
 | Oura Ring | Active | `agent_ready` | Sleep, readiness, activity, heart context | Membership/device/scopes affect data availability. |
@@ -25,6 +25,7 @@ These are independent projects listed in `registry.json` `peers[]`. They are **n
 | Project | Maintainer | Shared contract | Main caveats |
 | --- | --- | --- | --- |
 | Xiaomi Mi Fitness (`mi-fitness-data-bridge`) | [@shkyyy18](https://github.com/shkyyy18) | `agent-safe-series/v1` (`workout_series`, peer-reported; design log [garmin-mcp#19](https://github.com/davidmosiah/garmin-mcp/issues/19)) | Unofficial experimental China-region cloud adapter. Credentials stay in the **user’s** local OS keyring. Local-first SQLite + JSON/CSV + stdio MCP. Official MCP Registry `io.github.shkyyy18/mi-fitness-data-bridge` v0.3.1 is listed metadata, not an npm pin. AGPL-3.0-only. Contract alignment is from synthetic fixtures; Delx does not independently validate live Xiaomi data. This registry stores no live Xiaomi tokens. Delx does not publish, pin, or support this repo. |
+| [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com/tree/v1.2.0) (v1.2.0) | [@healthvietnam](https://github.com/healthvietnam) | Standalone remote MCP, [CC BY 4.0](https://github.com/healthvietnam/healthvietnam.com/blob/v1.2.0/LICENSE) | Public facility listings and educational references. Requests go to an independent provider. Do not send personal or health information. Not medical advice. |
 
 ## Release Principle
 

@@ -101,6 +101,7 @@ test('private connectors render plain text in STATUS.md without a public GitHub 
   fs.writeFileSync(path.join(f.root, 'registry.json'), JSON.stringify({
     last_updated: '2026-12-06',
     connectors: [
+      { name: 'Legacy', status: 'paused', package: 'legacy-fixture', repository: 'https://example.invalid/legacy' },
       { name: 'Public Connector', package: 'public-connector', repository: 'https://github.com/davidmosiah/public-connector', npm_version: '1.0.0' },
       { name: 'Private Connector', package: 'private-connector-private', repository: 'https://github.com/davidmosiah/private-connector' },
     ],
@@ -108,6 +109,7 @@ test('private connectors render plain text in STATUS.md without a public GitHub 
   const res = f.run(['--status-only'], 'fail');
   assert.equal(res.status, 0, res.stderr);
   const statusMd = fs.readFileSync(path.join(f.root, 'STATUS.md'), 'utf8');
+  assert.ok(statusMd.includes('| [Legacy](https://example.invalid/legacy) (paused) |'));
   assert.match(statusMd, /\| \[Public Connector\]\(https:\/\/github\.com\/davidmosiah\/public-connector\) \|/);
   assert.match(statusMd, /\| Private Connector \| `private-connector-private` \|/);
   assert.doesNotMatch(statusMd, /https:\/\/github\.com\/davidmosiah\/private-connector/);

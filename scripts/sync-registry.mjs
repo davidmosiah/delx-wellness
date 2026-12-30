@@ -112,7 +112,8 @@ function buildStatusMarkdown(reg) {
     const signalsCount = (c.signals ?? []).length;
     const previewSignals = (c.signals ?? []).slice(0, 4).join(', ');
     const sigs = signalsCount > 4 ? `${previewSignals}…` : previewSignals;
-    const label = isPrivatePackage(c) ? c.name : `[${c.name}](${c.repository ?? '#'})`;
+    const source = isPrivatePackage(c) ? c.name : `[${c.name}](${c.repository ?? '#'})`;
+    const label = c.status === 'paused' ? `${source} (paused)` : source;
     lines.push(
       `| ${label} | \`${c.package}\` | \`${c.npm_version ?? '—'}\` | ${c.quality?.tier ?? c.quality ?? '—'} | ${sigs} |`,
     );
@@ -120,7 +121,7 @@ function buildStatusMarkdown(reg) {
 
   const peers = reg.peers ?? [];
   lines.push('', '## Peer catalog hops (not Delx-operated)', '');
-  lines.push('Independent projects. Delx does not publish, pin, or support them. Not medical advice.', '');
+  lines.push('Independent projects. Delx does not publish, pin, or support them. Never send personal or health data to remote reference services. Not medical advice.', '');
   if (peers.length === 0) {
     lines.push('_None listed._', '');
   } else {

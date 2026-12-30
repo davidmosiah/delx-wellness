@@ -4,7 +4,8 @@ Wellness data is sensitive. The default design is local-first for open connector
 
 ## Public Connector Boundary
 
-- Tokens and provider credentials stay on the user's machine.
+- Store credentials locally. A connector may send credentials to its provider during authentication and authorized requests. Results go to the configured MCP client, which may use remote processing.
+- Independent remote services have their own policies. Do not send personal or health data to an external directory or reference service.
 - MCP tools must not return OAuth tokens, refresh tokens, client secrets, passwords, or raw private credentials.
 - Summary or structured payloads should be the default.
 - Raw upstream API payloads should be opt-in and clearly labeled.

@@ -19,12 +19,12 @@
 </p>
 
 <p align="center">
-  <strong>What is this?</strong> A registry of <strong>open-source MCP servers</strong> that turn your wearables, nutrition, room air quality, menstrual cycle, continuous glucose and smart mattress into context any AI agent can read &mdash; with zero data ever leaving your machine.
+  <strong>What is this?</strong> A catalog of open-source MCP servers that help AI agents read data from wearables, food logs, air sensors, local exports and other sources. Connectors run locally. Some contact external services. Check the <a href="#-why-local-first">privacy notes</a> and your agent’s data policy before connecting.
 </p>
 
 > **OSS strategy:** [agent-safe-series/v1](docs/agent-safe-series.md) · [policies](docs/oss-strategy-policies.md) · [OSS-300](docs/oss-300-inventory.md) · [authority probe log](docs/authority-probe.md)
 
-> **What's new (2026-12-06):** Registry & [`STATUS.md`](STATUS.md) synced to live npm (`google-health-mcp-unofficial@0.8.0`, `wellness-nourish@0.9.0`, `garmin-mcp-unofficial@0.8.0`, `whoop-mcp-unofficial@0.7.0`, `samsung-health-mcp-unofficial@0.8.0`, `delx-wellness-hermes@0.3.11`, `google-ads-mcp-unofficial@0.1.7`). Google Health proof loop remains honest **1/2** ([status](https://github.com/davidmosiah/google-health-mcp/blob/main/docs/proof-loop-status.md)). Weekly triage: [runbook](docs/maintainer-weekly-runbook.md) · [CHANGELOG.md](CHANGELOG.md).
+> **December 30, 2026** · [Current npm versions](STATUS.md) include Apple Health and Samsung Health `0.8.1` and Google Ads `0.1.8`. See [all packages](registry.json), [recent changes](CHANGELOG.md) and the [Google Health migration status](https://github.com/davidmosiah/google-health-mcp/blob/main/docs/proof-loop-status.md).
 
 ---
 
@@ -34,7 +34,7 @@
 |---|---|
 | 📦 **Install one connector** | [`npx -y delx-living-body`](#-quick-start--one-command) &mdash; one entry, auto-detects the rest |
 | 🤖 **Run it in your agent** | [Install matrix → client config](#run-it-in-your-agent) for Claude, Cursor, ChatGPT, Codex, Hermes, OpenClaw, Goose |
-| 🔒 **Local-first privacy** | [Tokens and data never leave your machine](#-why-local-first) |
+| 🔒 **Local-first privacy** | [Local storage, remote calls and write access](#-why-local-first) |
 | 🧭 **Which connector should I use?** | [Pick by device or goal](#which-connector-should-i-use) |
 
 ---
@@ -50,7 +50,7 @@ Three connectors carry most of the value. Start with the one that matches your s
 - **[`wellness-nourish`](https://github.com/davidmosiah/wellness-nourish)** &mdash; food search, barcode lookup, intake and hydration. Zero-credential, runs offline in ~30 seconds.
   `npx -y wellness-nourish doctor`
 
-> **Full catalog (16 connectors):** machine-readable in [`registry.json`](registry.json) · human snapshot in [`STATUS.md`](STATUS.md). Includes WHOOP, Oura, Strava, Fitbit, Withings, Apple Health, Samsung Health, Polar, Eight Sleep, CGM, Cycle Coach and Air. Each is a standalone npm package; they coexist and the agent reconciles overlapping signals (WHOOP, Garmin, Apple Health, Samsung Health and Google Health can all report sleep). A non-wellness [`google-ads-mcp-unofficial`](https://github.com/davidmosiah/google-ads-mcp-unofficial) is also cataloged as an agent tool for the Delx reach surface. Independent **peer** hops live in `registry.json` `peers[]` — they are not first-party connectors.
+> **Catalog of 16 public connectors** · machine-readable in [`registry.json`](registry.json) · human snapshot in [`STATUS.md`](STATUS.md). Includes WHOOP, Oura, Strava, Fitbit, Withings, Apple Health, Samsung Health, Polar, Eight Sleep, CGM, Cycle Coach and Air. Fitbit and Strava are archived. Their npm versions are listed for existing installations. When multiple devices report the same sleep or workout, check the overlap before adding totals. A non-wellness [`google-ads-mcp-unofficial`](https://github.com/davidmosiah/google-ads-mcp-unofficial) is also cataloged as an agent tool for the Delx reach surface. Independent **peer** hops live in `registry.json` `peers[]` — they are not first-party connectors.
 
 ---
 
@@ -106,8 +106,6 @@ npx -y garmin-mcp-unofficial        setup --auth          # highest scorecard �
 npx -y wellness-nourish             manifest              # zero-credential, ~30s
 npx -y whoop-mcp-unofficial         setup && npx -y whoop-mcp-unofficial         auth
 npx -y oura-mcp-unofficial          setup && npx -y oura-mcp-unofficial          auth
-npx -y strava-mcp-unofficial        setup && npx -y strava-mcp-unofficial        auth
-npx -y fitbit-mcp-unofficial        setup && npx -y fitbit-mcp-unofficial        auth
 npx -y withings-mcp-unofficial      setup && npx -y withings-mcp-unofficial      auth
 npx -y polar-mcp-unofficial         setup && npx -y polar-mcp-unofficial         auth
 npx -y apple-health-mcp-unofficial  setup --export-path /path/to/export.zip
@@ -120,11 +118,12 @@ npx -y wellness-cycle-coach         doctor
 
 ### Peer connectors (not Delx-operated)
 
-These are independent local-first servers that share a contract with this fleet. They are **not** Delx-operated connectors. We do **not** publish, pin, `npm view`, or support them. They live in [`registry.json`](registry.json) `peers[]`, not `connectors[]`. Credentials stay in the **user’s** local store (for Mi Fitness: the local OS keyring). This is **not medical advice**. Catalog hop only — no integration promise.
+These projects are maintained independently. Delx lists them in [`peers[]`](registry.json) for discovery. Each has its own license, data practices and support channel. Delx does not publish, install, pin or operate them.
 
 | Peer | Maintainer | Shared contract | Caveats |
 |---|---|---|---|
 | [mi-fitness-data-bridge](https://github.com/shkyyy18/mi_fitness_data_bridge) (Xiaomi Mi Fitness; Official MCP Registry `io.github.shkyyy18/mi-fitness-data-bridge` v0.3.1) | [@shkyyy18](https://github.com/shkyyy18) | [`agent-safe-series/v1`](docs/agent-safe-series.md) — design log [garmin-mcp#19](https://github.com/davidmosiah/garmin-mcp/issues/19), listing request [#17](https://github.com/davidmosiah/delx-wellness/issues/17) | AGPL-3.0-only. Unofficial experimental China-region cloud adapter. User OS keyring. Local-first SQLite + JSON/CSV + stdio. Contract alignment is from synthetic fixtures — this registry stores no live Xiaomi tokens. Not Delx-operated. Not medical advice. |
+| [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com/tree/v1.2.0) (v1.2.0) | [@healthvietnam](https://github.com/healthvietnam) | Standalone remote MCP | [CC BY 4.0](https://github.com/healthvietnam/healthvietnam.com/blob/v1.2.0/LICENSE). Vietnam facility listings and educational references. Requests go to an external service. Never send personal or health information. Not medical advice. |
 
 A first-party `connectors[]` row still needs a PR that meets [connector-quality-standard](docs/connector-quality-standard.md) and means Delx publishes and pins the package.
 
@@ -165,6 +164,7 @@ After `setup`, run **`npx -y <package> onboarding`** on any connector once &mdas
 | **To track food (no login)** | [`wellness-nourish`](https://github.com/davidmosiah/wellness-nourish) | Food search, barcode lookup, intake, hydration — offline |
 | **One entry for everything** | [`delx-living-body`](https://github.com/davidmosiah/delx-living-body) | Auto-detects installed connectors; one `living_body_daily_brief` |
 | **Xiaomi / Mi Fitness** | [mi-fitness-data-bridge](https://github.com/shkyyy18/mi_fitness_data_bridge) (**peer**, not Delx-operated) | Independent `workout_series` hop on [`agent-safe-series/v1`](docs/agent-safe-series.md). Unofficial China-region adapter; OS keyring; not medical advice. No integration promise. |
+| **Vietnam health directory** | [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com/tree/v1.2.0) (independent peer) | Public reference only. Keep personal and health information out of remote requests. |
 
 The connectors are designed to coexist. When two providers cover the same signal (e.g. WHOOP and Garmin both report sleep), each tool returns provider-tagged data and your agent reconciles them.
 
@@ -175,14 +175,14 @@ The connectors are designed to coexist. When two providers cover the same signal
 Have a WHOOP?               → start with whoop-mcp         (recovery, HRV, sleep, strain)
 Have a Garmin?              → start with garmin-mcp        (Body Battery, training readiness, HRV)
 Have a Xiaomi / Mi Fitness? → see peer mi-fitness-data-bridge (not Delx-operated; unofficial China-region; OS keyring; not medical advice)
+Looking for Vietnam facility listings? → see health-vietnam (independent remote service, public queries only)
 Have an Oura?               → start with oura-mcp          (readiness, sleep, activity, HRV)
 Have an Eight Sleep?       → start with eight-sleep-mcp   (sleep trends, bed temperature, alarms)
 Have Withings devices?     → start with withings-mcp      (body measures, sleep, activity, heart)
 Have an Apple Health export?→ add apple-health-mcp       (local export activity, sleep, HRV, workouts)
 Have a Galaxy Watch export? → add samsung-health-mcp     (local CSV activity, sleep, HRV, workouts)
 Have a Polar device?       → start with polar-mcp         (Nightly Recharge, training load, PPI/HRV)
-Run/ride/swim a lot?       → add strava-mcp              (activities, streams, routes)
-Just bought a Fitbit?      → add fitbit-mcp              (activity, sleep, heart, HRV)
+Existing Strava or Fitbit installation? → see STATUS.md for archived versions
 Migrating Fitbit to Google?→ add google-health-mcp       (Google Health API v4, rollups, reconciled streams)
 Tracking food?             → add wellness-nourish        (food search, barcode lookup, intake, hydration)
 Tracking glucose?          → add wellness-cgm-mcp        (Dexcom glucose, time-in-range, meal response)
@@ -203,8 +203,8 @@ Want one entry for all?    → add delx-living-body        (auto-detects the abo
 | **Air** | API key *or* local IP | AirGradient API key, or the device's LAN IP | ✅ Yes (local-only mode) |
 | **WHOOP** | OAuth 2.0 | Your own WHOOP app `client_id` / `secret` | ☁️ Provider API |
 | **Oura** | OAuth 2.0 | Your own Oura app credentials | ☁️ Provider API |
-| **Fitbit** | OAuth 2.0 | Your own Fitbit app credentials | ☁️ Provider API |
-| **Strava** | OAuth 2.0 | Your own Strava app credentials | ☁️ Provider API |
+| **Fitbit** (archived) | OAuth 2.0 | Your own Fitbit app credentials | ☁️ Provider API |
+| **Strava** (archived) | OAuth 2.0 | Your own Strava app credentials | ☁️ Provider API |
 | **Withings** | OAuth 2.0 (signed) | Your own Withings app credentials | ☁️ Provider API |
 | **Polar** | OAuth 2.0 | Your own Polar AccessLink client credentials | ☁️ Provider API |
 | **Google Health** | Google OAuth 2.0 | Your own Google Cloud OAuth client | ☁️ Provider API |
@@ -212,7 +212,7 @@ Want one entry for all?    → add delx-living-body        (auto-detects the abo
 | **Eight Sleep** | Mobile-app password grant | Your Eight Sleep email + password | ☁️ Provider API (unofficial) |
 | **CGM (Dexcom)** | OAuth 2.0 *or* sandbox | Dexcom credentials, or use sandbox mode | ☁️ Provider API (sandbox offline) |
 
-<sub>OAuth completes locally and refresh tokens live in your OS keychain or a `~/.config` file you own. The MCP client never sees a secret; tools never return one. Full auth detail per connector: [`registry.json`](registry.json).</sub>
+<sub>Sign in through your connector’s setup flow. Storage and scopes vary by provider. See [provider status](docs/provider-status.md) and the [privacy model](docs/privacy-model.md). Never paste credentials into chat.</sub>
 
 </details>
 
@@ -220,29 +220,22 @@ Want one entry for all?    → add delx-living-body        (auto-detects the abo
 
 ## 💡 Why local-first?
 
-Your wearable data is the most personal context an agent can have &mdash; sleep stages, heart rhythm, recovery scores, what you ate. Sending all of that through a hosted vault you don't control is the wrong default.
+You choose the connectors and run them on your machine. Before connecting a provider, check three things.
 
-Delx Wellness flips it:
+- **Where the data goes.** Local file readers can work offline. Other connectors call provider APIs. Your MCP client or model may receive the results. Choose a summary when you only need a few fields.
+- **What can change.** Some tools save local entries or can control a device. Keep writes disabled unless you need them. Check the target and confirm changes explicitly.
+- **What is shared.** Connectors that use the [shared local profile](docs/architecture.md#shared-local-profile--one-onboarding-for-every-connector) can read onboarding information from `~/.delx-wellness/profile.json`. Keep tokens and exports out of that profile.
 
-- **🔒 Tokens stay on your machine.** OAuth completes locally; refresh tokens live in your OS keychain or a `~/.config` file you own.
-- **📖 Read-only by design.** Every connector is read-only. There is no "write to your Apple Health" tool, no surprise side effects.
-- **🧱 Standalone packages.** Each connector is a separate npm package with a clear scope. Audit one without auditing the rest.
-- **🤝 Vendor-neutral.** You can mix providers, swap one out, or remove all of them without anything breaking on a hosted side.
-- **🌐 No phone-home.** No analytics, no telemetry, no usage reporting baked into the connectors themselves.
-
-The hosted commercial layer (token vault, billing, rate limits) **may stay private** &mdash; but the connectors that touch your data are open source, on this registry, forever.
-
-- **Shared local profile** &mdash; one onboarding feeds every connector via `~/.delx-wellness/profile.json` (mode `0600`, secret-blocking write filter). Detail: [docs/architecture.md](docs/architecture.md#shared-local-profile--one-onboarding-for-every-connector).
 - **How it fits together** &mdash; one agent → one local profile → many connectors → your provider data. Architecture diagram: [docs/architecture.md](docs/architecture.md#how-it-fits-together).
 
 ---
 
 ## 🎯 Agent-readiness
 
-Every connector is independently audited by [`mcp-scorecard`](https://github.com/davidmosiah/mcp-scorecard) across 10 agent-readiness checks. **Living matrix (local versions × npm × Hermes pin × score):** [docs/scorecard-compare.md](docs/scorecard-compare.md). All public wellness connectors currently score **≥90/A**; heroes and air/cgm/cycle are **100**. Re-run any package with `npx mcp-scorecard <package>`.
+The [scorecard comparison](docs/scorecard-compare.md) records a past review of the connector surfaces. Scores describe the versions checked at that time. For current package versions, see the [release index](docs/release-index.md).
 
 <details>
-<summary><strong>Full agent-readiness scorecard (SOTA wave verified — see docs/scorecard-compare.md)</strong></summary>
+<summary><strong>Earlier agent-readiness scores</strong></summary>
 
 | Connector | Agent-readiness |
 |---|---|

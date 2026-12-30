@@ -96,6 +96,11 @@ const RENAME_ALIASES = [
 
 const PEERS = [
   {
+    id: "health-vietnam",
+    canonical: "https://github.com/healthvietnam/healthvietnam.com",
+    staleGithubPaths: [],
+  },
+  {
     id: "mi-fitness-data-bridge",
     canonical: "https://github.com/shkyyy18/mi_fitness_data_bridge",
     staleGithubPaths: ["https://github.com/shkyyy18/mi-fitness-data-bridge"],
@@ -200,6 +205,12 @@ function checkCatalog({ registry, status, readme, llms, releaseIndex, growthMetr
       continue;
     }
     const expected = githubUrl(spec.slug);
+    if (spec.id === "exercise-catalog" && isPrivatePackage(entry)) {
+      if (entry.repository || String(status ?? "").includes(expected)) {
+        failures.push({ rule: "G2", message: "Do not expose private lab repository links in the public catalog" });
+      }
+      continue;
+    }
     const actual = normalizeRepo(entry.repository);
     if (actual !== expected) {
       failures.push({
@@ -212,14 +223,7 @@ function checkCatalog({ registry, status, readme, llms, releaseIndex, growthMetr
         message: `${spec.id} repository must match https://github.com/${OWNER}/<slug> (got ${entry.repository})`,
       });
     }
-    if (isPrivatePackage(entry)) {
-      if (String(status ?? "").includes(expected)) {
-        failures.push({
-          rule: "G2",
-          message: `STATUS.md must not link private repository ${expected}`,
-        });
-      }
-    } else if (!String(status ?? "").includes(expected)) {
+    if (!String(status ?? "").includes(expected)) {
       failures.push({
         rule: "G2",
         message: `STATUS.md must include generated link ${expected}`,
@@ -338,7 +342,7 @@ function selfCheck() {
     connectors: FIRST_PARTY.filter((s) => s.list === "connectors").map((s) => ({
       id: s.id,
       repository: githubUrl(s.slug),
-      ...(s.id === "exercise-catalog" ? { package: "exercise-catalog-mcp-private" } : {}),
+      ...(s.id === "exercise-catalog" ? { package: "exercise-catalog-mcp-private", repository: undefined } : {}),
     })),
     peers: PEERS.map((p) => ({ id: p.id, repository: p.canonical })),
   };

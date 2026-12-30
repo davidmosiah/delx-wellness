@@ -133,7 +133,7 @@
         "notes": "Local package reads Apple Health export.xml/export.zip, includes data inventory, summary-mode privacy enforcement, timezone-aware summaries, managed auto-import, agent manifest, CLI setup and Hermes setup checks."
       },
       "notes": "Reads user-provided Apple Health exports only. Managed auto-import can find/copy local exports after transfer, but this does not provide live HealthKit or iCloud Health access.",
-      "npm_version": "0.8.0"
+      "npm_version": "0.8.1"
     },
     {
       "id": "eight-sleep",
@@ -189,7 +189,7 @@
     {
       "id": "fitbit",
       "name": "Fitbit",
-      "status": "active",
+      "status": "paused",
       "repository": "https://github.com/davidmosiah/fitbit-mcp",
       "package": "fitbit-mcp-unofficial",
       "agentReadiness": 90,
@@ -226,7 +226,7 @@
         "registry_backlink": true,
         "notes": "CI runs the full npm test suite including agent readiness and Hermes manifest checks."
       },
-      "notes": "Fitbit platform migration risk should be tracked before hosted production launch.",
+      "notes": "Repository archived. Retained for existing installations. Fitbit platform migration risk should be tracked before hosted production launch.",
       "npm_version": "0.7.0"
     },
     {
@@ -458,12 +458,12 @@
         "notes": "Local package reads Samsung Health personal-data CSV folders, single CSV files, or ZIP files; includes data inventory, summary-mode privacy enforcement, timezone-aware summaries, managed auto-import, agent manifest, CLI setup and Hermes setup checks."
       },
       "notes": "Reads user-provided Samsung Health exports only. Samsung Health Data SDK and Health Connect are Android/app bridge paths, not live OAuth access for this Node connector.",
-      "npm_version": "0.8.0"
+      "npm_version": "0.8.1"
     },
     {
       "id": "strava",
       "name": "Strava",
-      "status": "active",
+      "status": "paused",
       "repository": "https://github.com/davidmosiah/strava-mcp",
       "package": "strava-mcp-unofficial",
       "agentReadiness": 90,
@@ -503,7 +503,7 @@
         "exercise-catalog",
         "nourish"
       ],
-      "notes": "GPS/map data is privacy-sensitive and should require explicit user intent.",
+      "notes": "Repository archived. Retained for existing installations. GPS/map data is privacy-sensitive and should require explicit user intent.",
       "npm_version": "0.7.0"
     },
     {
@@ -759,7 +759,6 @@
       "id": "exercise-catalog",
       "name": "Exercise Catalog MCP",
       "status": "active",
-      "repository": "https://github.com/davidmosiah/exercise-catalog-mcp",
       "package": "exercise-catalog-mcp-private",
       "transport": [
         "stdio",
@@ -840,7 +839,7 @@
       },
       "recommended_handoffs": [],
       "notes": "Cataloged here for ecosystem discoverability. NOT a wellness connector — does not participate in delx-wellness-hermes / delx-wellness-openclaw presets or the delx-wellness-site CONNECTORS array. Pairs with google-ads-intent-mcp for the reach surface.",
-      "npm_version": "0.1.7"
+      "npm_version": "0.1.8"
     }
   ],
   "peers": [
@@ -854,7 +853,16 @@
       "listed_version": "0.3.1",
       "shared_contract": "agent-safe-series/v1",
       "notes": "Independent peer catalog hop, not a Delx-operated connector and not a first-party package. Unofficial experimental China-region cloud adapter. Credentials stay in the OS keyring. Local-first SQLite + JSON/CSV export + stdio MCP. Official MCP Registry io.github.shkyyy18/mi-fitness-data-bridge v0.3.1 is listed metadata, not an npm pin. workout_series is peer-reported as agent-safe-series/v1-aligned; design log garmin-mcp#19. Synthetic fixtures only. No live Xiaomi tokens in this registry. No integration promise. Not a medical device and not medical advice."
+    },
+    {
+      "id": "health-vietnam",
+      "name": "Health Vietnam",
+      "repository": "https://github.com/healthvietnam/healthvietnam.com",
+      "maintainer": "healthvietnam",
+      "license": "CC-BY-4.0",
+      "listed_version": "1.2.0",
+      "notes": "Independent peer catalog hop, not a Delx-operated connector. Health Vietnam documents a remote, read-only Streamable HTTP MCP for Vietnamese facility listings, calculators, quizzes and nutrition references. The version refers to the project listing, not a verified deployment. Requests leave your device. Never send personal or health information. No integration or support commitment. Educational use only. Not a medical device and not medical advice."
     }
   ],
-  "last_updated": "2026-12-06"
+  "last_updated": "2026-12-30"
 }
